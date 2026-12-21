@@ -387,8 +387,14 @@ def main(argv):
         out_path = None
         if '-o' in args:
             i = args.index('-o')
+            if i + 1 >= len(args):
+                print('-o needs a file name, for example: clean draft.txt -o post.txt', file=sys.stderr)
+                return 2
             out_path = args[i + 1]
             args = args[:i] + args[i + 2:]
+        if not args:
+            print('clean needs a draft to read, for example: clean draft.txt -o post.txt', file=sys.stderr)
+            return 2
         before = read(args[0])
         after, report = clean(before)
         if out_path:
